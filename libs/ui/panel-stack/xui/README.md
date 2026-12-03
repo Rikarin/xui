@@ -58,7 +58,7 @@ export class Example {}
 | ----------------------- | --- |
 | Angular                 | 22  |
 | Tailwind CSS            | 4   |
-| Node (development only) | 24  |
+| Node (development only) | 26  |
 
 ## Getting started
 
@@ -197,6 +197,9 @@ fit together.
 
 Bugs and ideas are welcome in [issues](https://github.com/Rikarin/xui/issues). For a change of any
 size, open an issue first so the API can be agreed before the code exists.
+
+[CONTRIBUTING.md](CONTRIBUTING.md) covers commit messages, updating dependencies, syncing package
+metadata and how a release is published.
 
 ## License
 

@@ -1,23 +1,27 @@
-onlyBuiltDependencies:
-  - '@parcel/watcher'
-  - '@swc/core'
-  - '@tailwindcss/oxide'
-  - core-js
-  - esbuild
-  - lmdb
-  - msgpackr-extract
-  - nx
-  - unrs-resolver
+# pnpm 11+ refuses any version published in the last 24h by default. Turned off so a same-day
+# "update everything to latest" installs; Dependabot's weekly PRs would rarely hit it anyway.
+minimumReleaseAge: 0
+
+allowBuilds:
+  '@parcel/watcher': true
+  '@swc/core': true
+  '@tailwindcss/oxide': true
+  core-js: true
+  esbuild: true
+  lmdb: true
+  msgpackr-extract: true
+  nx: true
+  unrs-resolver: true
   # Wrangler shells out to the workerd binary, which only exists after its install script runs.
-  - workerd
+  workerd: true
 
 overrides:
   # @nx/eslint-plugin and angular-eslint each pull their own @typescript-eslint
   # range, and the older ones reference the `FlatESLint` export ESLint 10
   # removed. Hold the packages that touch ESLint's API on one current line -
   # the version the root devDependencies declare, which this override shadows.
-  '@typescript-eslint/eslint-plugin': ^8.72.1
-  '@typescript-eslint/parser': ^8.72.1
-  '@typescript-eslint/type-utils': ^8.72.1
-  '@typescript-eslint/typescript-estree': ^8.72.1
-  '@typescript-eslint/utils': ^8.72.1
+  '@typescript-eslint/eslint-plugin': ^8.74.0
+  '@typescript-eslint/parser': ^8.74.0
+  '@typescript-eslint/type-utils': ^8.74.0
+  '@typescript-eslint/typescript-estree': ^8.74.0
+  '@typescript-eslint/utils': ^8.74.0
