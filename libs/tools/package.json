@@ -23,8 +23,8 @@
   "main": "./src/index.js",
   "types": "./src/index.d.ts",
   "dependencies": {
-    "@nx/angular": "24.0.3",
-    "@nx/devkit": "24.0.3",
+    "@nx/angular": "24.1.0",
+    "@nx/devkit": "24.1.0",
     "@phenomnomnominal/tsquery": "^6.2.0",
     "tslib": "^2.3.0",
     "typescript": "~6.0.3"
