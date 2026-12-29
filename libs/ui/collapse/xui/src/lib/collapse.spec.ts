@@ -67,6 +67,24 @@ describe('XuiCollapse', () => {
     expect(animate).not.toHaveBeenCalled();
   });
 
+  it('opens and closes immediately without the Web Animations API', () => {
+    const finished: boolean[] = [];
+    const { query, setProps } = setup(
+      '<xui-collapse [open]="props().open" (transitionEnd)="props().onEnd($event)"><p>Details</p></xui-collapse>',
+      { open: false, onEnd: (open: boolean) => finished.push(open) }
+    );
+    const panel = query('xui-collapse');
+    Object.defineProperty(panel, 'animate', { value: undefined });
+
+    setProps({ open: true });
+    expect(panel.style.height).toBe('');
+    expect(finished).toEqual([true]);
+
+    setProps({ open: false });
+    expect(panel.style.height).toBe('0px');
+    expect(finished).toEqual([true, false]);
+  });
+
   it('animates from zero to the measured height when opened', () => {
     const { animate } = stubAnimate();
     const { query, setProps } = setup<{ open: boolean }>(

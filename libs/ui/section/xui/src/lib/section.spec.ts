@@ -6,11 +6,6 @@ const IMPORTS = [XuiSection, XuiSectionCard];
 const setup = (template: string, props?: Record<string, unknown>, providers: unknown[] = []) =>
   render(template, { imports: IMPORTS, props, providers });
 
-beforeEach(() => {
-  // jsdom does not implement the Web Animations API, which XuiCollapse uses.
-  Element.prototype.animate = jest.fn(() => ({ finished: Promise.resolve() }) as unknown as Animation);
-});
-
 describe('XuiSection', () => {
   it('renders a bordered container', () => {
     const { query } = setup('<xui-section title="Details">Body</xui-section>');

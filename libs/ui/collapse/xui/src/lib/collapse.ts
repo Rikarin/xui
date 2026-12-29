@@ -111,6 +111,13 @@ export class XuiCollapse {
   }
 
   private animate(open: boolean): void {
+    if (typeof this.host.animate !== 'function') {
+      this.height.set(open ? null : '0px');
+      this.transitionEnd.emit(open);
+
+      return;
+    }
+
     const contentHeight = this.contentRef().nativeElement.scrollHeight;
     const from = open ? '0px' : `${contentHeight}px`;
     const to = open ? `${contentHeight}px` : '0px';
